@@ -430,6 +430,49 @@ html.app .mbar{display:none!important}
 .szcta b{flex:1;font-size:15.5px;line-height:1.4}.szcta b small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
 .szcta i{font-style:normal;color:var(--purple);font-size:24px}
 .szcta svg{width:30px;height:30px;stroke:var(--purple);flex:none}
+
+.rvsec{background:#fff}
+.rvtop{display:flex;align-items:center;gap:16px;margin-top:20px;background:#F7F3F8;border-radius:18px;padding:18px}
+.rvavg{text-align:center;min-width:92px}
+.rvavg b{display:block;font:800 36px/1 var(--en);color:var(--purple)}
+.rvavg .rvst{color:#F2B01E;font-size:15px;letter-spacing:1px;margin-top:6px}
+.rvavg small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.rvbtns{flex:1;display:grid;gap:8px}
+.rvbtns .abtn{min-height:46px;width:100%;border-radius:12px;font-size:14.5px}
+.rvbtns .w{background:var(--purple);color:#fff}
+.rvbtns .nv{background:#03C75A;color:#fff;display:grid;place-items:center;text-decoration:none}
+.rvlist{display:grid;gap:10px;margin-top:16px}
+.rvcard{border:1.5px solid #EEE8F1;border-radius:16px;padding:14px 14px 12px}
+.rvcard .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rvcard .rvst{color:#F2B01E;font-size:14px;letter-spacing:1px}
+.rvcard .n{font-weight:700;font-size:14px}
+.rvcard .dt{font-size:12.5px;color:var(--muted);margin-left:auto}
+.rvcard .tag{font-size:11px;font-weight:700;background:#F1EDF2;color:var(--muted);border-radius:6px;padding:2px 6px}
+.rvcard p{margin:8px 0 0;font-size:14.5px;line-height:1.65;white-space:pre-wrap}
+.rvcard .re{margin-top:10px;background:#FBF6EC;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.rvcard .re b{display:block;font-size:12.5px;color:#7a5b22;margin-bottom:2px}
+.rvempty{text-align:center;color:var(--muted);font-size:14px;padding:22px 10px;border:1.5px dashed #E2DCE5;border-radius:16px}
+.rvmore{width:100%;min-height:46px;margin-top:10px;border:1.5px solid #E2DCE5;background:#fff;border-radius:12px;font:700 14px 'Noto Sans KR';color:var(--ink);cursor:pointer}
+.rvw{position:fixed;inset:0;z-index:97;background:rgba(10,6,12,.55);display:none;align-items:flex-end;justify-content:center}
+.rvw.on{display:flex}
+.rvw .box{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.rvw h3{font-size:19px}.rvw .sub{margin:2px 0 14px;font-size:13.5px;color:var(--muted)}
+.stars{display:flex;gap:6px;justify-content:center;margin:4px 0 14px}
+.stars button{border:0;background:none;font-size:38px;line-height:1;color:#DDD5E0;cursor:pointer;padding:0 2px}
+.stars button.on{color:#F2B01E}
+.rvw textarea{width:100%;min-height:120px;border:1.5px solid #E2DCE5;border-radius:12px;padding:12px;font:500 15.5px/1.6 'Noto Sans KR',sans-serif;resize:vertical;background:#FCFBFD}
+.rvw textarea:focus{outline:none;border-color:var(--purple);background:#fff}
+.rvw .cnt{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+.rvw .row{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}
+.rvw .row .abtn{min-height:50px;border-radius:14px}
+.rvw .x{background:#F1EDF2;color:var(--muted)}.rvw .go{background:var(--purple);color:#fff}
+.rvw .err{min-height:20px;color:#C0392B;font-size:13.5px;font-weight:700;text-align:center;margin-top:8px}
+.rvthx{display:none;text-align:center;padding:10px 0 4px}
+.rvthx.on{display:block}
+.rvthx .ok{width:56px;height:56px;border-radius:50%;background:#E9F8EE;color:#1E8E4E;display:grid;place-items:center;margin:0 auto 10px;font-size:28px}
+.rvthx h3{font-size:19px}.rvthx p{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.rvthx .nv{display:grid;place-items:center;min-height:50px;border-radius:14px;background:#03C75A;color:#fff;text-decoration:none;font-weight:700;margin-bottom:8px}
+.rvthx .abtn{width:100%;min-height:46px;border-radius:12px;background:#F1EDF2;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -460,7 +503,7 @@ html.app .mbar{display:none!important}
 <a href="https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%20%EB%AC%B4%EC%A3%BC%EA%B5%B0%20%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EB%A7%8C%EC%84%A0%EB%A1%9C%2052" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>네이버 길찾기</a>
 <a href="#resort"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M8.5 11l1.5 2"/></svg>리조트 길안내</a>
 <a href="#calc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>실시간 견적</a>
-<a href="#price"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>이용요금</a>
+<a href="#reviews"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>후기</a>
 <a href="https://www.mujuresort.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M8.5 11l1.5 2"/></svg>스키장 현황</a>
 <a href="https://search.naver.com/search.naver?query=%EB%AC%B4%EC%A3%BC%20%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EB%82%A0%EC%94%A8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>무주 날씨</a>
 </div>
@@ -522,6 +565,27 @@ html.app .mbar{display:none!important}
 </div></section>
 <div class="szask" id="szask" role="dialog" aria-modal="true" aria-labelledby="szaskt"><div class="box"><h3 id="szaskt">접수 문자도 보낼까요?</h3><p>매장 휴대폰으로 "사이즈표 보냈습니다" 문자를 보내면 더 빨리 확인할 수 있어요. 일반 문자 요금이 적용돼요.</p>
 <div class="row"><button type="button" class="abtn n" id="szask_n">괜찮아요</button><a class="abtn y" id="szask_y" href="#" style="display:grid;place-items:center;text-decoration:none">문자 보내기</a></div></div></div>
+
+<section class="band tight rvsec apponly" id="reviews"><div class="wrap">
+<p class="en">Reviews</p><h2>대박스키 후기</h2>
+<p class="lead">다녀가신 손님들의 솔직한 후기예요. 이용하셨다면 한 줄 남겨 주세요!</p>
+<div class="rvtop"><div class="rvavg"><b id="rv_avg">-</b><div class="rvst" id="rv_avgst">☆☆☆☆☆</div><small id="rv_cnt">후기 불러오는 중</small></div>
+<div class="rvbtns"><button type="button" class="abtn w" id="rv_write">✏️ 후기 쓰기</button><a class="abtn nv" href="https://m.place.naver.com/place/1772096394/review/visitor" target="_blank" rel="noopener">N 네이버 리뷰 보기 · 쓰기</a></div></div>
+<div class="rvlist" id="rv_list"></div>
+<button type="button" class="rvmore" id="rv_more" hidden>후기 더 보기</button>
+</div></section>
+<div class="rvw" id="rvw" role="dialog" aria-modal="true" aria-labelledby="rvw_t"><div class="box">
+<div id="rvw_form"><h3 id="rvw_t">후기 쓰기</h3><p class="sub">사장님 확인 후 공개돼요. 별을 눌러 점수를 골라 주세요.</p>
+<div class="stars" id="rv_stars" role="radiogroup" aria-label="별점"><button type="button" data-v="1" aria-label="1점">★</button><button type="button" data-v="2" aria-label="2점">★</button><button type="button" data-v="3" aria-label="3점">★</button><button type="button" data-v="4" aria-label="4점">★</button><button type="button" data-v="5" aria-label="5점">★</button></div>
+<div class="fgrid"><div class="fld"><label for="rv_name">이름 · 닉네임 <em>*</em></label><input id="rv_name" type="text" maxlength="20" placeholder=""></div>
+<div class="fld"><label for="rv_date">이용 날짜</label><input id="rv_date" type="date"></div></div>
+<div class="fld" style="margin-top:10px"><label for="rv_text">후기 내용 <em>*</em> (10자 이상)</label><textarea id="rv_text" maxlength="500" placeholder=""></textarea><div class="cnt"><span id="rv_len">0</span>/500</div></div>
+<p class="err" id="rv_err" role="alert"></p>
+<div class="row"><button type="button" class="abtn x" id="rv_close">닫기</button><button type="button" class="abtn go" id="rv_send">후기 등록</button></div>
+<p class="szpriv" style="margin-top:10px">이름은 김** 처럼 일부만 공개돼요.</p></div>
+<div class="rvthx" id="rv_thx"><div class="ok">✓</div><h3>소중한 후기 감사합니다!</h3><p>사장님이 확인한 뒤 앱에 공개돼요.<br>네이버에도 남겨 주시면 큰 힘이 돼요 🙏</p>
+<a class="nv" href="https://m.place.naver.com/place/1772096394/review/visitor" target="_blank" rel="noopener">N 네이버에도 리뷰 남기기</a><button type="button" class="abtn" id="rv_done">닫기</button></div>
+</div></div>
 
 <section class="band webonly" id="about"><div class="wrap about">
 <div class="pics rv"><img src="img/ext1.webp" alt="대박스키샵 건물 외관" loading="lazy" width="1100" height="733"><img src="img/in3.webp" alt="대박스키샵 매장 내부" loading="lazy" width="1100" height="733"></div>
@@ -830,6 +894,50 @@ function recent(){var L=getLast(),on=!!(L&&L.o&&L.o.date>=today()&&!editing&&!$(
 $('sz_edit').onclick=loadLast;$('sz_recent_b').onclick=loadLast;
 $('sz_editx').onclick=function(){setEdit(false);$('sz_eta').value='';render([{}]);save();recent()};
 recent();
+}catch(err){if(window.console)console.error(err)}})();
+</script>
+
+<script>
+(function(){try{
+var d=document,$=function(i){return d.getElementById(i)};
+var URL_='https://script.google.com/macros/s/AKfycbyyM-EeWRWwRdE2q8RjWFt3JaonqKrXKIuLeUEhXlIK-VP5VLTczvZTOnIaoBJk9oli/exec',KEY='dbk_rev_day',DEV='dbk_dev';
+var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function p2(n){return (n<10?'0':'')+n}
+function today(){var t=new Date();return t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate())}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function starStr(n){n=Math.round(n);return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
+var dev=ls.get(DEV);if(!dev){var a=new Uint8Array(10);(window.crypto||window.msCrypto).getRandomValues(a);dev='d'+Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');ls.set(DEV,dev)}
+var all=[],shown=0;
+function card(r){var dt=r.d?r.d.slice(5).replace('-','/')+' 이용':r.at.slice(5).replace('-','/');
+ return '<div class="rvcard"><div class="h"><span class="rvst">'+starStr(r.s)+'</span><span class="n">'+esc(r.n)+'</span>'+(r.src&&r.src!=='앱'?'<span class="tag">'+esc(r.src)+'</span>':'')+'<span class="dt">'+esc(dt)+'</span></div><p>'+esc(r.c)+'</p>'+(r.re?'<div class="re"><b>대박스키 사장님</b>'+esc(r.re)+'</div>':'')+'</div>'}
+function more(){var next=all.slice(shown,shown+5);$('rv_list').insertAdjacentHTML('beforeend',next.map(card).join(''));shown+=next.length;$('rv_more').hidden=shown>=all.length}
+function load(){fetch(URL_+'?reviews=1').then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;all=j.items||[];shown=0;$('rv_list').innerHTML='';
+ if(!j.count){$('rv_avg').textContent='-';$('rv_avgst').textContent='☆☆☆☆☆';$('rv_cnt').textContent='첫 후기를 남겨 주세요';$('rv_list').innerHTML='<div class="rvempty">아직 공개된 후기가 없어요.<br>첫 번째 후기의 주인공이 되어 주세요!</div>';$('rv_more').hidden=true;return}
+ $('rv_avg').textContent=j.avg.toFixed(1);$('rv_avgst').textContent=starStr(j.avg);$('rv_cnt').textContent='후기 '+j.count+'개';more()})
+ .catch(function(){$('rv_cnt').textContent='후기를 불러오지 못했어요';$('rv_list').innerHTML='<div class="rvempty">인터넷 연결을 확인해 주세요.</div>'})}
+var obs=('IntersectionObserver' in window)?new IntersectionObserver(function(es){if(es[0].isIntersecting){obs.disconnect();load()}},{rootMargin:'400px'}):null;
+if(obs)obs.observe($('reviews'));else load();
+$('rv_more').onclick=more;
+var star=0;
+function drawStars(){Array.prototype.forEach.call($('rv_stars').children,function(b){b.classList.toggle('on',+b.dataset.v<=star);b.setAttribute('aria-checked',+b.dataset.v===star)})}
+$('rv_stars').addEventListener('click',function(e){var v=+e.target.dataset.v;if(v){star=v;drawStars();$('rv_err').textContent=''}});
+function open(){if(ls.get(KEY)===today()){$('rvw_form').style.display='none';$('rv_thx').classList.add('on');$('rv_thx').querySelector('p').innerHTML='오늘은 이미 후기를 남겨 주셨어요. 감사합니다!<br>네이버에도 남겨 주시면 큰 힘이 돼요 🙏'}
+ else{$('rvw_form').style.display='';$('rv_thx').classList.remove('on')}$('rv_date').max=today();if(!$('rv_date').value)$('rv_date').value=today();$('rvw').classList.add('on')}
+function close(){$('rvw').classList.remove('on')}
+$('rv_write').onclick=open;$('rv_close').onclick=close;$('rv_done').onclick=close;
+$('rvw').addEventListener('click',function(e){if(e.target===this)close()});
+$('rv_text').addEventListener('input',function(){$('rv_len').textContent=this.value.length;$('rv_err').textContent=''});
+$('rv_name').addEventListener('input',function(){$('rv_err').textContent=''});
+$('rv_send').onclick=function(){var name=$('rv_name').value.trim(),text=$('rv_text').value.trim(),err='';
+ if(!star)err='별점을 눌러 주세요';else if(!name)err='이름이나 닉네임을 적어 주세요';else if(text.length<10)err='후기를 10자 이상 적어 주세요';
+ if(err){$('rv_err').textContent=err;return}
+ var b=this;b.disabled=true;b.textContent='등록하는 중…';
+ fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'review',stars:star,name:name,date:$('rv_date').value,content:text,device:dev})})
+ .then(function(r){return r.json()}).then(function(j){b.disabled=false;b.textContent='후기 등록';
+  if(j.ok||j.error==='limit'){ls.set(KEY,today());$('rv_text').value='';$('rv_len').textContent='0';star=0;drawStars();$('rvw_form').style.display='none';$('rv_thx').classList.add('on');
+   if(j.error==='limit')$('rv_thx').querySelector('p').innerHTML='오늘은 이미 후기를 남겨 주셨어요. 감사합니다!<br>네이버에도 남겨 주시면 큰 힘이 돼요 🙏';return}
+  $('rv_err').textContent='등록하지 못했어요. 내용을 확인하고 다시 눌러 주세요.'})
+ .catch(function(){b.disabled=false;b.textContent='후기 등록';$('rv_err').textContent='인터넷 연결이 불안정해요. 잠시 후 다시 눌러 주세요.'})};
 }catch(err){if(window.console)console.error(err)}})();
 </script>
 </body>
