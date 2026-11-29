@@ -508,6 +508,24 @@ html.app .mbar{display:none!important}
 .meet .prev{word-break:break-all;margin-top:10px;background:#F7F4F8;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;display:none}
 .meet .prev.on{display:block}
 .meet .ok{min-height:20px;font-size:13.5px;font-weight:700;color:#1E8E4E;text-align:center;margin-top:8px}
+
+.agree{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 6px;padding:12px 14px;border-radius:12px;background:#F7F4F8}
+.agree label{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;cursor:pointer;line-height:1.4}
+.agree input{width:20px;height:20px;flex:none;accent-color:var(--purple)}
+.agree b{color:#C0392B;font-weight:700}
+.agmore{flex:none;border:0;background:none;color:var(--muted);font:600 13px 'Noto Sans KR';text-decoration:underline;cursor:pointer;padding:4px}
+.agbox{display:none;margin:0 0 10px;padding:12px 14px;border:1px solid #E7E1EA;border-radius:12px;font-size:13px;line-height:1.6;color:#555;background:#fff}
+.agbox.on{display:block}
+.agbox dl{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;margin:0}.agbox dt{font-weight:700;color:var(--ink)}.agbox dd{margin:0}
+.pvlink{display:inline-block;margin-top:8px;color:var(--purple);font-weight:700;font-size:13px}
+.pvm{position:fixed;inset:0;z-index:200;background:rgba(10,6,12,.6);display:none;align-items:flex-end;justify-content:center}
+.pvm.on{display:flex}
+.pvm .box{width:100%;max-width:640px;max-height:88vh;overflow:auto;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.pvm{align-items:center}.pvm .box{border-radius:20px}}
+.pvm h2{font-size:20px;margin:0 0 4px}.pvm .s{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.pvm h3{font-size:15px;margin:16px 0 4px}.pvm p,.pvm li{font-size:13.5px;line-height:1.7;color:#444;margin:0}.pvm ul{margin:0;padding-left:18px}
+.pvm .x{position:sticky;top:0;float:right;border:0;background:#f1edf2;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.foot .pvf{color:inherit;text-decoration:underline;font-weight:700}
 </style>
 </head>
 <body>
@@ -616,8 +634,9 @@ html.app .mbar{display:none!important}
 <div class="fld"><label for="sz_memo">메모</label><input id="sz_memo" type="text" maxlength="100" placeholder=""></div>
 </div>
 <p class="szerr" id="sz_err" role="alert"></p>
+<div class="agree"><label><input type="checkbox" id="sz_agree"><span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span></label><button type="button" class="agmore" aria-controls="sz_agbox" aria-expanded="false">자세히</button></div>
+<div class="agbox" id="sz_agbox"><dl><dt>목적</dt><dd>렌탈 장비 사이즈 미리 준비, 예약 확인 연락</dd><dt>항목</dt><dd>이용 날짜, 도착 예정 시간, 예약자 성함·연락처, 렌탈자 이름·장비·키·발 사이즈, 메모</dd><dt>보관</dt><dd>이용 날짜로부터 <b class="pv_days">30</b>일이 지나면 자동으로 삭제돼요</dd><dt>거부</dt><dd>동의하지 않으셔도 돼요. 이 경우 사이즈 미리 등록은 이용할 수 없고, 매장에서 직접 작성해 주시면 돼요.</dd></dl><a href="#privacy" class="pvlink">개인정보처리방침 전체 보기</a></div>
 <button type="submit" class="szsend" id="sz_send">사이즈 등록하기</button>
-<p class="szpriv">입력하신 정보는 장비 준비에만 사용되고, 시즌이 끝나면 삭제돼요.</p>
 </form>
 <div class="szdone" id="szdone"><div class="ok">✓</div><h3 id="sz_done_t">사이즈 등록 완료!</h3><p>매장에서 장비를 준비해 둘게요. 도착하시면 카운터에 예약자 성함을 말씀해 주세요.</p>
 <pre id="sz_sum"></pre>
@@ -640,9 +659,10 @@ html.app .mbar{display:none!important}
 <div class="fgrid"><div class="fld"><label for="rv_name">이름 · 닉네임 <em>*</em></label><input id="rv_name" type="text" maxlength="20" placeholder=""></div>
 <div class="fld"><label for="rv_date">이용 날짜</label><input id="rv_date" type="date"></div></div>
 <div class="fld" style="margin-top:10px"><label for="rv_text">후기 내용 <em>*</em> (10자 이상)</label><textarea id="rv_text" maxlength="500" placeholder=""></textarea><div class="cnt"><span id="rv_len">0</span>/500</div></div>
+<div class="agree"><label><input type="checkbox" id="rv_agree"><span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span></label><button type="button" class="agmore" aria-controls="rv_agbox" aria-expanded="false">자세히</button></div>
+<div class="agbox" id="rv_agbox"><dl><dt>목적</dt><dd>후기 게시와 중복 작성 방지</dd><dt>항목</dt><dd>이름·닉네임, 별점, 이용 날짜, 후기 내용</dd><dt>보관</dt><dd>후기를 게시하는 동안 보관하고, 삭제를 요청하시면 바로 지워요</dd><dt>거부</dt><dd>동의하지 않으시면 후기를 작성할 수 없어요</dd></dl><p style="margin:6px 0 0">이름은 김** 처럼 일부만 공개돼요.</p><a href="#privacy" class="pvlink">개인정보처리방침 전체 보기</a></div>
 <p class="err" id="rv_err" role="alert"></p>
-<div class="row"><button type="button" class="abtn x" id="rv_close">닫기</button><button type="button" class="abtn go" id="rv_send">후기 등록</button></div>
-<p class="szpriv" style="margin-top:10px">이름은 김** 처럼 일부만 공개돼요.</p></div>
+<div class="row"><button type="button" class="abtn x" id="rv_close">닫기</button><button type="button" class="abtn go" id="rv_send">후기 등록</button></div></div>
 <div class="rvthx" id="rv_thx"><div class="ok">✓</div><h3>소중한 후기 감사합니다!</h3><p>사장님이 확인한 뒤 앱에 공개돼요.<br>네이버에도 남겨 주시면 큰 힘이 돼요 🙏</p>
 <a class="nv" href="https://m.place.naver.com/place/1772096394/review/visitor" target="_blank" rel="noopener">N 네이버에도 리뷰 남기기</a><button type="button" class="abtn" id="rv_done">닫기</button></div>
 </div></div>
@@ -785,8 +805,21 @@ html.app .mbar{display:none!important}
 
 <footer class="foot"><div class="wrap">
 <div><a class="logo" href="#top"><b>DAEBAK<i>.</i>SKI</b><span>무주 대박스키샵</span></a><p>전북특별자치도 무주군 설천면 만선로 52 (심곡리 571)</p><p>TEL <a href="tel:0633220224">063-322-0224</a> · <a href="tel:01088585476">010-8858-5476</a></p></div>
-<div><p>상호 대박스키샵 · 대표 함형인</p><p>사업자등록번호 418-07-67104 · 통신판매업 제2014-4740071-30-2-00051</p><p>입금 계좌 농협 352-0485-1492-13 (예금주 함형인)</p><p style="opacity:.55;margin-top:8px">대박스키샵 시안 6 · 11월 29일</p></div>
-</div></footer>
+<div><p>상호 대박스키샵 · 대표 함형인 · <a class="pvf" href="#privacy">개인정보처리방침</a></p><p>사업자등록번호 418-07-67104 · 통신판매업 제2014-4740071-30-2-00051</p><p>입금 계좌 농협 352-0485-1492-13 (예금주 함형인)</p><p style="opacity:.55;margin-top:8px">대박스키샵 시안 6 · 11월 29일</p></div>
+</div></footer><div class="pvm" id="privacy" role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="box">
+<button type="button" class="x" id="pvx" aria-label="닫기">×</button>
+<h2 id="pvt">개인정보처리방침</h2><p class="s">대박스키샵(이하 '매장')은 손님의 개인정보를 소중히 다루며, 개인정보 보호법에 따라 아래와 같이 처리해요.</p>
+<h3>1. 처리 목적</h3><ul><li>사이즈 미리 등록: 렌탈 장비 준비, 예약 확인 연락</li><li>후기: 후기 게시, 중복 작성 방지</li></ul>
+<h3>2. 처리 항목</h3><ul><li>사이즈 미리 등록: 이용 날짜, 도착 예정 시간, 예약자 성함·연락처, 렌탈자 이름·장비·키·발 사이즈, 메모</li><li>후기: 이름·닉네임, 별점, 이용 날짜, 후기 내용, 기기 구분 코드(무작위 값)</li></ul>
+<h3>3. 보유 기간과 파기</h3><ul><li>사이즈 미리 등록: 이용 날짜로부터 <b class="pv_days">30</b>일이 지나면 자동으로 삭제해요.</li><li>후기: 게시하는 동안 보관하고, 삭제를 요청하시면 바로 지워요.</li><li>삭제한 정보는 복구할 수 없는 방법으로 지워요.</li></ul>
+<h3>4. 제3자 제공</h3><p>손님의 개인정보를 다른 곳에 제공하지 않아요. 법령에 따라 요구되는 경우만 예외예요.</p>
+<h3>5. 보관 장소 (처리 위탁·국외 보관)</h3><p>입력하신 정보는 매장 계정의 Google 스프레드시트·Gmail(Google LLC, 미국)에 저장되어 Google 서버에 보관돼요. 접수 즉시 인터넷으로 전송되며, 보관 기간은 3번과 같아요.</p>
+<h3>6. 위치 정보</h3><p>앱의 '내 위치 보내기'와 길안내는 손님 휴대폰에서 바로 카카오톡·지도 앱으로 전달돼요. 매장은 위치 정보를 받거나 저장하지 않아요.</p>
+<h3>7. 손님의 권리</h3><p>언제든 내 정보의 열람·정정·삭제·처리 정지를 요청하실 수 있어요. 아래 연락처로 말씀해 주시면 바로 처리해 드려요.</p>
+<h3>8. 개인정보 보호책임자</h3><p>책임자: <b class="pv_owner">함형인 (대표)</b><br>연락처: <a href="tel:0633220224">063-322-0224</a></p>
+<h3>9. 시행일</h3><p>이 방침은 2026년 12월 1일부터 적용돼요.</p>
+</div></div>
+
 
 <nav class="mbar" aria-label="빠른 연락"><a href="tel:0633220224"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a><a class="g" href="#calc"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>실시간 견적</a><a href="https://pcmap.place.naver.com/place/1772096394/ticket?from=map&fromPanelNum=1&x=127.75519186005359&y=35.90847083262847&timestamp=202311291421" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M7 6h3.6l3.4 5.2V6H17v12h-3.6L10 12.8V18H7z" fill="#fff"/></svg>네이버 예약</a></nav>
 
@@ -931,7 +964,7 @@ function summary(o){var s=o.date+' '+o.eta+' 도착 · 예약자 '+o.name+' ('+o
 function smsLink(body){var to=(window.DBK_CFG&&DBK_CFG.mobile)?String(DBK_CFG.mobile).replace(/\D/g,''):SMS_TO;return 'sms:'+to+(ios?'&':'?')+'body='+encodeURIComponent(body)}
 var last=null;
 $('szform').addEventListener('submit',function(e){e.preventDefault();var o={date:$('sz_date').value,eta:$('sz_eta').value,name:$('sz_name').value.trim(),phone:$('sz_phone').value.trim(),memo:$('sz_memo').value.trim(),people:read()};
- var err='';if(!o.date)err='이용 날짜를 선택해 주세요';else if(!o.eta)err='도착 예정 시간을 선택해 주세요';else if(!o.name)err='예약자 성함을 적어 주세요';else if(o.phone.replace(/\D/g,'').length<10)err='연락처를 정확히 적어 주세요';
+ var err='';if(!$('sz_agree').checked)err='개인정보 수집·이용에 동의해 주세요';else if(!o.date)err='이용 날짜를 선택해 주세요';else if(!o.eta)err='도착 예정 시간을 선택해 주세요';else if(!o.name)err='예약자 성함을 적어 주세요';else if(o.phone.replace(/\D/g,'').length<10)err='연락처를 정확히 적어 주세요';
  else{for(var i=0;i<o.people.length;i++){if(!o.people[i].n){err=(i+1)+'번째 분 이름을 적어 주세요';break}if(!o.people[i].g){err=(i+1)+'번째 분 이용 장비를 적어 주세요';break}}}
  if(err){$('sz_err').textContent=err;return}
  var btn=$('sz_send');btn.disabled=true;btn.textContent='등록하는 중…';
@@ -991,7 +1024,7 @@ $('rvw').addEventListener('click',function(e){if(e.target===this)close()});
 $('rv_text').addEventListener('input',function(){$('rv_len').textContent=this.value.length;$('rv_err').textContent=''});
 $('rv_name').addEventListener('input',function(){$('rv_err').textContent=''});
 $('rv_send').onclick=function(){var name=$('rv_name').value.trim(),text=$('rv_text').value.trim(),err='';
- if(!star)err='별점을 눌러 주세요';else if(!name)err='이름이나 닉네임을 적어 주세요';else if(text.length<10)err='후기를 10자 이상 적어 주세요';
+ if(!star)err='별점을 눌러 주세요';else if(!$('rv_agree').checked)err='개인정보 수집·이용에 동의해 주세요';else if(!name)err='이름이나 닉네임을 적어 주세요';else if(text.length<10)err='후기를 10자 이상 적어 주세요';
  if(err){$('rv_err').textContent=err;return}
  var b=this;b.disabled=true;b.textContent='등록하는 중…';
  fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'review',stars:star,name:name,date:$('rv_date').value,content:text,device:dev})})
@@ -1063,6 +1096,8 @@ function applyPrices(p){var P=window.DBK_P;if(!P||!p)return;
 var applied={tel:DEF_TEL_F,mobile:DEF_MOB_F};
 function apply(c){if(!c)return;window.DBK_CFG=c;
  txt('cfg_notice_t',c.notice,'cfg_notice');txt('cfg_badge',c.badge,'cfg_badge');
+ if(c.privacy_owner)Array.prototype.forEach.call(d.querySelectorAll('.pv_owner'),function(e){e.textContent=c.privacy_owner});
+ if(c.keep_days)Array.prototype.forEach.call(d.querySelectorAll('.pv_days'),function(e){e.textContent=c.keep_days});
  txt('cfg_ct',c.coupon_title);txt('cfg_cd',c.coupon_desc);txt('cfg_sd',c.stamp_desc);
  if(c.coupon_on===false){var cp=g('coupon');if(cp)cp.style.display='none'}else{var cp2=g('coupon');if(cp2)cp2.style.display=''}
  Array.prototype.forEach.call(d.querySelectorAll('a[href^="tel:"]'),function(a){
@@ -1081,6 +1116,19 @@ function load(){var ctl=window.AbortController?new AbortController():null;var t=
 load();d.addEventListener('visibilitychange',function(){if(!d.hidden)load()});
 window.DBK_STAFF_CHECK=function(v,fallback,cb){var c=window.DBK_CFG;if(!(c&&c.staff_hash&&window.crypto&&crypto.subtle&&window.TextEncoder)){cb(v===fallback);return}
  crypto.subtle.digest('SHA-256',new TextEncoder().encode('dbk:'+v)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');cb(h===c.staff_hash)}).catch(function(){cb(v===fallback)})};
+}catch(err){if(window.console)console.error(err)}})();
+</script>
+
+<script>
+(function(){try{
+var d=document,m=d.getElementById('privacy'),last=null;
+Array.prototype.forEach.call(d.querySelectorAll('.agmore'),function(b){b.addEventListener('click',function(){var bx=d.getElementById(b.getAttribute('aria-controls'));if(!bx)return;var on=!bx.classList.contains('on');bx.classList.toggle('on',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'접기':'자세히'})});
+function open(e){if(e)e.preventDefault();last=d.activeElement;m.classList.add('on');d.body.style.overflow='hidden';d.getElementById('pvx').focus()}
+function close(){m.classList.remove('on');d.body.style.overflow='';if(last&&last.focus)last.focus()}
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#privacy"]');if(a)open(e)});
+d.getElementById('pvx').addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close()});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
+if(location.hash==='#privacy')open();
 }catch(err){if(window.console)console.error(err)}})();
 </script>
 </body>
