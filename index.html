@@ -522,8 +522,8 @@ html.app .mbar{display:none!important}
 
 
 <section class="apphome apponly" id="apphome"><div class="aw">
-<div class="ah-top"><div><small>DAEBAK APP</small><h2>어서 오세요,<br>대박스키입니다</h2></div><span class="tag">테스트 버전</span></div>
-<div class="notice"><b>공지</b><span>테스트 공지 · 오늘은 대기 없이 바로 렌탈 가능합니다. 야간 렌탈은 밤 9시 접수 마감.</span></div>
+<div class="ah-top"><div><small>DAEBAK APP</small><h2>어서 오세요,<br>대박스키입니다</h2></div><span class="tag" id="cfg_badge">테스트 버전</span></div>
+<div class="notice" id="cfg_notice"><b>공지</b><span id="cfg_notice_t">테스트 공지 · 오늘은 대기 없이 바로 렌탈 가능합니다. 야간 렌탈은 밤 9시 접수 마감.</span></div>
 <div class="mbox" aria-label="바로가기 메뉴">
 <a class="mb" href="#size"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>사이즈<br>미리 등록</span></a>
 <a class="mb" href="#together"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.3-5 5-5s5 2 5 5M14 20c0-2.4 1.4-4 3-4s3 1.6 3 4"/></svg><span>일행<br>위치 공유</span></a>
@@ -531,8 +531,8 @@ html.app .mbar{display:none!important}
 </div>
 <div class="coupon" id="coupon">
 <div class="k">APP ONLY COUPON</div>
-<div class="v">렌탈 1,000원 할인</div>
-<div class="d">앱 손님 전용 · 카운터에서 이 화면을 보여주세요</div>
+<div class="v" id="cfg_ct">렌탈 1,000원 할인</div>
+<div class="d" id="cfg_cd">앱 손님 전용 · 카운터에서 이 화면을 보여주세요</div>
 <div class="clock"><i id="cnow">--:--:--</i><span id="cdate"></span></div>
 <button class="abtn" type="button" id="cuse">직원 확인 (사용 처리)</button>
 </div>
@@ -547,7 +547,7 @@ html.app .mbar{display:none!important}
 <a href="https://search.naver.com/search.naver?query=%EB%AC%B4%EC%A3%BC%20%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EB%82%A0%EC%94%A8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>무주 날씨</a>
 </div>
 <div class="stamp" id="stamp">
-<h3>단골 스탬프</h3><p>방문할 때마다 도장 1개 · 5개 모으면 장갑 또는 넥워머 1개 서비스 (테스트 문구)</p>
+<h3>단골 스탬프</h3><p id="cfg_sd">방문할 때마다 도장 1개 · 5개 모으면 장갑 또는 넥워머 1개 서비스</p>
 <div class="done">🎉 스탬프 5개 완성! 카운터에서 서비스를 받으세요.</div>
 <div class="dots" id="dots"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
 <div class="row"><button class="abtn" type="button" id="sadd">직원 도장 받기</button><button class="abtn ghost" type="button" id="sreset">처음부터</button></div>
@@ -571,8 +571,8 @@ html.app .mbar{display:none!important}
 </div></div>
 
 <section class="band tight apponly" id="call"><div class="wrap"><p class="en">Quick Call</p><h2>장비 수령 · 반납</h2><p class="lead">버튼을 누르면 매장으로 바로 전화가 연결돼요.</p>
-<div class="callgrid"><a class="callbtn" href="tel:0633220224"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><b>장비 수령</b><span>063-322-0224</span></a>
-<a class="callbtn ret" href="tel:0633220224"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/></svg><b>장비 반납</b><span>063-322-0224</span></a></div></div></section>
+<div class="callgrid"><a class="callbtn" data-tel="pickup_tel" href="tel:0633220224"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><b>장비 수령</b><span>063-322-0224</span></a>
+<a class="callbtn ret" data-tel="return_tel" href="tel:0633220224"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 17v3h16v-3"/></svg><b>장비 반납</b><span>063-322-0224</span></a></div></div></section>
 <section class="band ivory tight apponly" id="resort"><div class="wrap"><div class="rv in"><p class="en">Resort Guide</p><h2>무주리조트 길안내</h2><p class="lead">가고 싶은 하우스나 주차장을 누르면 지도 앱으로 바로 길안내가 시작돼요. 기본 출발지는 대박스키샵이에요.</p></div><div class="rgrid"><div class="rcard"><h3>설천베이스</h3><button type="button" class="gobtn" data-n="설천하우스 1 (곤도라)" data-la="35.889215" data-lo="127.745705"><b class="pk hs">H</b><span>설천하우스 1 (곤도라)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천하우스 2" data-la="35.889156" data-lo="127.744929"><b class="pk hs">H</b><span>설천하우스 2</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 1번 주차장 · 곤도라 앞" data-la="35.889684" data-lo="127.745576"><b class="pk">P</b><span>설천 1번 주차장 · 곤도라 앞</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 2번 주차장" data-la="35.889771" data-lo="127.744602"><b class="pk">P</b><span>설천 2번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 3번 주차장" data-la="35.890459" data-lo="127.744232"><b class="pk">P</b><span>설천 3번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 4번 주차장" data-la="35.891152" data-lo="127.742888"><b class="pk">P</b><span>설천 4번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" id="go-s5" data-n="설천 5번 주차장" data-la="35.891243" data-lo="127.743819"><b class="pk">P</b><span>설천 5번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="호수 주차장 (설천호 옆)" data-la="35.891791" data-lo="127.744433"><b class="pk">P</b><span>호수 주차장 (설천호 옆)</span><i aria-hidden="true">›</i></button></div><div class="rcard"><h3>웰컴센터 · 큰 주차장</h3><button type="button" class="gobtn" data-n="웰컴센터" data-la="35.893135" data-lo="127.743451"><b class="pk hs">H</b><span>웰컴센터</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="제1주차장 (웰컴센터 아래)" data-la="35.893969" data-lo="127.74493"><b class="pk">P</b><span>제1주차장 (웰컴센터 아래)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="제1주차장 (안쪽)" data-la="35.895733" data-lo="127.745345"><b class="pk">P</b><span>제1주차장 (안쪽)</span><i aria-hidden="true">›</i></button></div><div class="rcard"><h3>가운데 · 점핑파크 · 티롤</h3><button type="button" class="gobtn" data-n="웰브룬 1번 주차장" data-la="35.891182" data-lo="127.739787"><b class="pk">P</b><span>웰브룬 1번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="웰브룬 2번 주차장" data-la="35.891675" data-lo="127.73988"><b class="pk">P</b><span>웰브룬 2번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="웰브룬 4번 주차장" data-la="35.891723" data-lo="127.74082"><b class="pk">P</b><span>웰브룬 4번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="웰브룬 5번 주차장" data-la="35.891612" data-lo="127.742825"><b class="pk">P</b><span>웰브룬 5번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="점핑파크 주차장 (아래)" data-la="35.887434" data-lo="127.741843"><b class="pk">P</b><span>점핑파크 주차장 (아래)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="점핑파크 주차장 (위)" data-la="35.886751" data-lo="127.743267"><b class="pk">P</b><span>점핑파크 주차장 (위)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="어린이나라 · 눈썰매장" data-la="35.889852" data-lo="127.740802"><b class="pk hs">H</b><span>어린이나라 · 눈썰매장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="호텔티롤" data-la="35.890792" data-lo="127.73841"><b class="pk hs">H</b><span>호텔티롤</span><i aria-hidden="true">›</i></button></div><div class="rcard"><h3>만선베이스</h3><button type="button" class="gobtn" data-n="만선하우스 (매표소)" data-la="35.890944" data-lo="127.736852"><b class="pk hs">H</b><span>만선하우스 (매표소)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="만선 1번 주차장" data-la="35.890509" data-lo="127.734265"><b class="pk">P</b><span>만선 1번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="만선 2번 주차장" data-la="35.891038" data-lo="127.735378"><b class="pk">P</b><span>만선 2번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="만선 3번 주차장" data-la="35.891694" data-lo="127.734994"><b class="pk">P</b><span>만선 3번 주차장</span><i aria-hidden="true">›</i></button></div></div><p class="rnote">주차장 위치는 카카오맵 등록 위치 기준이에요. 시즌·행사에 따라 주차장 운영이 바뀔 수 있어요. 지금(시즌 초)은 설천 쪽만 운영 중이에요.</p></div></section>
 <section class="band tight togsec apponly" id="together"><div class="wrap">
 <p class="en">With Friends</p><h2>일행 위치 공유</h2>
@@ -812,7 +812,7 @@ function calc(){var day=st.day,L=[],t=0,lf=$('#cLift').value,lv=$('#cLv').value,
  L.forEach(function(x){t+=x[1]});$('#tot').textContent=won(t);
  $('#lines').innerHTML=L.length?L.map(function(x){return '<li><span>'+x[0]+'</span><span>'+won(x[1])+'</span></li>'}).join(''):'<li><span>항목을 골라 주세요</span><span></span></li>';
  var body='[대박스키 견적 문의]\n이용: '+dn+'\n'+L.map(function(x){return x[0]+' '+won(x[1])}).join('\n')+(L.length?'\n합계 '+won(t):'')+'\n이용 날짜: \n예약자 이름: ';
- $('#smsbtn').href='sms:01088585476'+(/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body)}
+ $('#smsbtn').href='sms:'+((window.DBK_CFG&&DBK_CFG.mobile)?String(DBK_CFG.mobile).replace(/\D/g,''):'01088585476')+(/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body)}
 $$('.seg button').forEach(function(b){b.addEventListener('click',function(){st.day=b.dataset.day;$$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});calc()})});
 $$('.stp').forEach(function(s){var k=s.dataset.k,o=$('output',s),bs=$$('button',s);bs[0].addEventListener('click',function(){st[k]=Math.max(0,st[k]-1);o.textContent=st[k];calc()});bs[1].addEventListener('click',function(){st[k]=Math.min(30,st[k]+1);o.textContent=st[k];calc()})});
 ['#cLift','#cLv','#cLn'].forEach(function(s){$(s).addEventListener('change',calc)});calc();
@@ -856,7 +856,7 @@ sdraw();
 var cb=null;function ask(title,fn){$('pint').textContent=title;$('pinin').value='';$('pinerr').textContent='';cb=fn;$('pin').classList.add('on');setTimeout(function(){$('pinin').focus()},50)}
 function closep(){$('pin').classList.remove('on');cb=null}
 $('pinno').onclick=closep;
-$('pinok').onclick=function(){if($('pinin').value===STAFF){var f=cb;closep();f&&f()}else{$('pinerr').textContent='번호가 맞지 않아요'}};
+$('pinok').onclick=function(){var v=$('pinin').value,go=function(ok){if(ok){var f=cb;closep();f&&f()}else{$('pinerr').textContent='번호가 맞지 않아요'}};if(window.DBK_STAFF_CHECK)DBK_STAFF_CHECK(v,STAFF,go);else go(v===STAFF)};
 $('pinin').addEventListener('keydown',function(e){if(e.key==='Enter')$('pinok').click()});
 $('cuse').onclick=function(){ask('쿠폰 사용 처리',function(){ls.set('dbk_coupon',today());cstate()})};
 $('sadd').onclick=function(){ask('도장 찍기',function(){ls.set('dbk_stamps',String(stamps()+1));ls.set('dbk_stamp_day',today());sdraw()})};
@@ -926,7 +926,7 @@ box.addEventListener('click',function(e){var t=e.target;if(t.classList.contains(
  else if(t.dataset.g){var inp=t.closest('.fld').querySelector('.p_gear'),v=inp.value.trim();if(v.split(/\s*\+\s*/).indexOf(t.dataset.g)<0){inp.value=v?v+' + '+t.dataset.g:t.dataset.g}save()}});
 $('szform').addEventListener('input',function(e){$('sz_err').textContent='';if(e.target.id==='sz_phone'){var n=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=n.length>7?n.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'):n.length>3?n.slice(0,3)+'-'+n.slice(3):n}save()});
 function summary(o){var s=o.date+' '+o.eta+' 도착 · 예약자 '+o.name+' ('+o.people.length+'명)\n';o.people.forEach(function(p,i){s+=(i+1)+') '+p.n+' | '+p.g+' | '+(p.h?p.h+'cm':'-')+' | '+(p.f?p.f+'mm':'-')+'\n'});if(o.memo)s+='메모: '+o.memo;return s.trim()}
-function smsLink(body){return 'sms:'+SMS_TO+(ios?'&':'?')+'body='+encodeURIComponent(body)}
+function smsLink(body){var to=(window.DBK_CFG&&DBK_CFG.mobile)?String(DBK_CFG.mobile).replace(/\D/g,''):SMS_TO;return 'sms:'+to+(ios?'&':'?')+'body='+encodeURIComponent(body)}
 var last=null;
 $('szform').addEventListener('submit',function(e){e.preventDefault();var o={date:$('sz_date').value,eta:$('sz_eta').value,name:$('sz_name').value.trim(),phone:$('sz_phone').value.trim(),memo:$('sz_memo').value.trim(),people:read()};
  var err='';if(!o.date)err='이용 날짜를 선택해 주세요';else if(!o.eta)err='도착 예정 시간을 선택해 주세요';else if(!o.name)err='예약자 성함을 적어 주세요';else if(o.phone.replace(/\D/g,'').length<10)err='연락처를 정확히 적어 주세요';
@@ -1024,6 +1024,37 @@ $('tog_me').onclick=function(){var b=this,ok=$('tog_meok'),pv=$('tog_meprev');ok
  {enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
 var s5=$('mb_s5');if(s5)s5.addEventListener('click',function(e){var g=$('go-s5');if(!g)return;e.preventDefault();g.scrollIntoView({behavior:'smooth',block:'center'});g.classList.remove('flash');setTimeout(function(){g.classList.add('flash')},400);setTimeout(function(){g.classList.remove('flash')},4000)});
 $('tog_kakao').addEventListener('click',function(){var t=Date.now();setTimeout(function(){if(!d.hidden&&Date.now()-t<2500)$('tog_ok').textContent='카카오톡이 안 열리면 휴대폰에서 직접 열어 주세요.'},1500)});
+}catch(err){if(window.console)console.error(err)}})();
+</script>
+
+<script>
+(function(){try{
+var d=document,URL_='https://script.google.com/macros/s/AKfycbyyM-EeWRWwRdE2q8RjWFt3JaonqKrXKIuLeUEhXlIK-VP5VLTczvZTOnIaoBJk9oli/exec',DEF_TEL='0633220224',DEF_MOB='01088585476',KEY='dbk_cfg';
+var DEF_TEL_F=DEF_TEL.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'),DEF_MOB_F=DEF_MOB.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3');
+function dg(x){return String(x||'').replace(/\D/g,'')}
+function g(i){return d.getElementById(i)}
+function txt(id,v,hideId){var e=g(id);if(!e||v==null)return;e.textContent=v;if(hideId){var h=g(hideId);if(h)h.style.display=v?'':'none'}}
+function swapText(oldF,newF){if(!newF||oldF===newF)return;var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,null),n,l=[];while(n=w.nextNode())if(n.nodeValue.indexOf(oldF)>-1&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('[data-tel],script,style')))l.push(n);l.forEach(function(n){n.nodeValue=n.nodeValue.split(oldF).join(newF)})}
+var applied={tel:DEF_TEL_F,mobile:DEF_MOB_F};
+function apply(c){if(!c)return;window.DBK_CFG=c;
+ txt('cfg_notice_t',c.notice,'cfg_notice');txt('cfg_badge',c.badge,'cfg_badge');
+ txt('cfg_ct',c.coupon_title);txt('cfg_cd',c.coupon_desc);txt('cfg_sd',c.stamp_desc);
+ if(c.coupon_on===false){var cp=g('coupon');if(cp)cp.style.display='none'}else{var cp2=g('coupon');if(cp2)cp2.style.display=''}
+ Array.prototype.forEach.call(d.querySelectorAll('a[href^="tel:"]'),function(a){
+  if(!a.dataset.orig)a.dataset.orig=dg(a.getAttribute('href'));
+  var k=a.dataset.tel||(a.dataset.orig===DEF_TEL?'tel':(a.dataset.orig===DEF_MOB?'mobile':''));
+  if(k&&c[k]){a.setAttribute('href','tel:'+dg(c[k]));var sp=a.dataset.tel&&a.querySelector('span');if(sp)sp.textContent=c[k]}});
+ Array.prototype.forEach.call(d.querySelectorAll('a[href^="sms:"]'),function(a){
+  var h=a.getAttribute('href');if(!a.dataset.orig)a.dataset.orig=dg(h.split(/[?&]/)[0]);
+  if(a.dataset.orig===DEF_MOB&&c.mobile){var rest=h.slice(4).replace(/^[\d-]+/,'');a.setAttribute('href','sms:'+dg(c.mobile)+rest)}});
+ ['tel','mobile'].forEach(function(k){if(c[k]&&c[k]!==applied[k]){swapText(applied[k],c[k]);applied[k]=c[k]}});
+}
+try{apply(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+function load(){var ctl=window.AbortController?new AbortController():null;var t=setTimeout(function(){ctl&&ctl.abort()},12000);
+ fetch(URL_+'?config=1&t='+Date.now(),{signal:ctl?ctl.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(j&&j.ok&&j.config){try{localStorage.setItem(KEY,JSON.stringify(j.config))}catch(e){}apply(j.config)}}).catch(function(){})}
+load();d.addEventListener('visibilitychange',function(){if(!d.hidden)load()});
+window.DBK_STAFF_CHECK=function(v,fallback,cb){var c=window.DBK_CFG;if(!(c&&c.staff_hash&&window.crypto&&crypto.subtle&&window.TextEncoder)){cb(v===fallback);return}
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode('dbk:'+v)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');cb(h===c.staff_hash)}).catch(function(){cb(v===fallback)})};
 }catch(err){if(window.console)console.error(err)}})();
 </script>
 </body>
