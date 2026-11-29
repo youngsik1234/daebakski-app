@@ -797,6 +797,7 @@ html.app .mbar{display:none!important}
 var d=document;d.documentElement.classList.add('js');
 var $=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
 var P={"lift": {"wd": {"3": [63000, 46000, 50000, 37000], "4": [73000, 53000, 58000, 42000], "6": [83000, 61000, 66000, 48000]}, "we": {"3": [77000, 56000, 61000, 45000], "4": [87000, 64000, 69000, 50000], "6": [97000, 71000, 77000, 56000]}}, "rent": {"ski": ["스키", 15000, 20000], "board": ["보드", 15000, 20000], "short": ["숏스키", 20000, 20000], "skiate": ["스키에이트", 15000, 20000], "easy": ["이지더스키", 25000, 30000], "hammer": ["해머보드", 30000, 30000], "wear": ["신상 의류", 20000, 25000], "carve": ["카브스키복", 30000, 40000], "guard": ["보호대", 5000, 5000], "helmet": ["헬멧", 10000, 10000], "goggle": ["고글", 10000, 10000], "visor": ["바이저", 15000, 15000]}, "lesson": {"beg": ["초급 강습", [170000, 180000, 190000, 200000, null]], "mid": ["중급 강습", [180000, 200000, 210000, 240000, 250000]]}};
+window.DBK_P=P;
 var hd=$('#hd'),onS=function(){hd.classList.toggle('solid',window.scrollY>window.innerHeight*0.55)};window.addEventListener('scroll',onS,{passive:true});onS();
 var mm=$('#mmenu');$$('.mpanel a').forEach(function(a){a.addEventListener('click',function(){mm.removeAttribute('open')})});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -6% 0px'});$$('.rv').forEach(function(el){io.observe(el)})}else{$$('.rv').forEach(function(el){el.classList.add('in')})}
@@ -813,6 +814,7 @@ function calc(){var day=st.day,L=[],t=0,lf=$('#cLift').value,lv=$('#cLv').value,
  $('#lines').innerHTML=L.length?L.map(function(x){return '<li><span>'+x[0]+'</span><span>'+won(x[1])+'</span></li>'}).join(''):'<li><span>항목을 골라 주세요</span><span></span></li>';
  var body='[대박스키 견적 문의]\n이용: '+dn+'\n'+L.map(function(x){return x[0]+' '+won(x[1])}).join('\n')+(L.length?'\n합계 '+won(t):'')+'\n이용 날짜: \n예약자 이름: ';
  $('#smsbtn').href='sms:'+((window.DBK_CFG&&DBK_CFG.mobile)?String(DBK_CFG.mobile).replace(/\D/g,''):'01088585476')+(/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body)}
+window.DBK_CALC=calc;
 $$('.seg button').forEach(function(b){b.addEventListener('click',function(){st.day=b.dataset.day;$$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});calc()})});
 $$('.stp').forEach(function(s){var k=s.dataset.k,o=$('output',s),bs=$$('button',s);bs[0].addEventListener('click',function(){st[k]=Math.max(0,st[k]-1);o.textContent=st[k];calc()});bs[1].addEventListener('click',function(){st[k]=Math.min(30,st[k]+1);o.textContent=st[k];calc()})});
 ['#cLift','#cLv','#cLn'].forEach(function(s){$(s).addEventListener('change',calc)});calc();
@@ -1035,6 +1037,29 @@ function dg(x){return String(x||'').replace(/\D/g,'')}
 function g(i){return d.getElementById(i)}
 function txt(id,v,hideId){var e=g(id);if(!e||v==null)return;e.textContent=v;if(hideId){var h=g(hideId);if(h)h.style.display=v?'':'none'}}
 function swapText(oldF,newF){if(!newF||oldF===newF)return;var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,null),n,l=[];while(n=w.nextNode())if(n.nodeValue.indexOf(oldF)>-1&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('[data-tel],script,style')))l.push(n);l.forEach(function(n){n.nodeValue=n.nodeValue.split(oldF).join(newF)})}
+
+var RCAT=[['장비',['ski','board','short','skiate','easy','hammer']],['의류',['wear','carve']],['보호장비',['guard','helmet','goggle','visor']]];
+function f3(n){return Number(n).toLocaleString('ko-KR')}
+function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function applyPrices(p){var P=window.DBK_P;if(!P||!p)return;
+ ['wd','we'].forEach(function(dy){var L=(p.lift&&p.lift[dy])||{};Object.keys(L).forEach(function(h){var t=P.lift[dy][h];if(!t)return;for(var i=0;i<4;i++){var v=L[h][i];if(v>0)t[i]=v}})});
+ Object.keys(p.rent||{}).forEach(function(k){var r=p.rent[k],it=P.rent[k];if(!it||!r)return;if(r.n)it[0]=r.n;if(r.wd>0)it[1]=r.wd;if(r.we>0)it[2]=r.we});
+ ['beg','mid'].forEach(function(lv){var a=p.lesson&&p.lesson[lv],t=P.lesson[lv];if(!a||!t)return;Object.keys(a).forEach(function(i){var v=a[i];if(i>=0&&i<5&&(v===null||v>0))t[1][i]=v})});
+ var tb=d.querySelectorAll('#price table');
+ if(tb.length>=3){
+  var h='';['3','4','6'].forEach(function(hr){var w=P.lift.wd[hr],e=P.lift.we[hr];if(!w||!e)return;
+   h+='<tr><th scope="row" rowspan="2">'+hr+'시간</th><td class="ag">대인</td><td><s>'+f3(w[0])+'</s><b>'+f3(w[1])+'</b></td><td><s>'+f3(e[0])+'</s><b>'+f3(e[1])+'</b></td></tr>'+
+      '<tr class="sub"><td class="ag">소인</td><td><s>'+f3(w[2])+'</s><b>'+f3(w[3])+'</b></td><td><s>'+f3(e[2])+'</s><b>'+f3(e[3])+'</b></td></tr>'});
+  tb[0].tBodies[0].innerHTML=h;
+  h='';RCAT.forEach(function(cg){h+='<tr class="cat"><th colspan="3" scope="rowgroup">'+cg[0]+'</th></tr>';cg[1].forEach(function(k){var it=P.rent[k];if(it)h+='<tr><th scope="row">'+esc(it[0])+'</th><td>'+f3(it[1])+'</td><td>'+f3(it[2])+'</td></tr>'})});
+  tb[1].tBodies[0].innerHTML=h;
+  h='';for(var i=0;i<5;i++){var b=P.lesson.beg[1][i],m=P.lesson.mid[1][i],dash='<span style="opacity:.45">—</span>';h+='<tr><th scope="row">1:'+(i+1)+' 강습</th><td>'+(b?f3(b):dash)+'</td><td>'+(m?f3(m):dash)+'</td></tr>'}
+  tb[2].tBodies[0].innerHTML=h;
+ }
+ Object.keys(P.rent).forEach(function(k){var sm=d.querySelector('[data-rk="'+k+'"]'),bb=sm&&sm.previousElementSibling;if(bb&&bb.tagName==='B')bb.textContent=P.rent[k][0]});
+ var im=d.querySelector('.ptimg img');if(im&&p.img&&im.getAttribute('src')!==p.img){if(!im.dataset.orig)im.dataset.orig=im.getAttribute('src');im.onerror=function(){im.onerror=null;im.src=im.dataset.orig};im.src=p.img}
+ if(window.DBK_CALC)try{DBK_CALC()}catch(e){}
+}
 var applied={tel:DEF_TEL_F,mobile:DEF_MOB_F};
 function apply(c){if(!c)return;window.DBK_CFG=c;
  txt('cfg_notice_t',c.notice,'cfg_notice');txt('cfg_badge',c.badge,'cfg_badge');
@@ -1048,6 +1073,7 @@ function apply(c){if(!c)return;window.DBK_CFG=c;
   var h=a.getAttribute('href');if(!a.dataset.orig)a.dataset.orig=dg(h.split(/[?&]/)[0]);
   if(a.dataset.orig===DEF_MOB&&c.mobile){var rest=h.slice(4).replace(/^[\d-]+/,'');a.setAttribute('href','sms:'+dg(c.mobile)+rest)}});
  ['tel','mobile'].forEach(function(k){if(c[k]&&c[k]!==applied[k]){swapText(applied[k],c[k]);applied[k]=c[k]}});
+ if(c.prices)try{applyPrices(c.prices)}catch(e){if(window.console)console.error(e)}
 }
 try{apply(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
 function load(){var ctl=window.AbortController?new AbortController():null;var t=setTimeout(function(){ctl&&ctl.abort()},12000);
