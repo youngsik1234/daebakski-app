@@ -324,7 +324,7 @@ html.app .tabbar{display:grid!important;grid-template-columns:repeat(5,1fr)}
 .tabbar a svg{width:22px;height:22px;stroke:currentColor}
 .tabbar a.call{color:var(--gold2)}
 html.app body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
-html.app .hd{background:rgba(27,16,32,.94)}
+html.app .hd,html.app .hd.solid{background:rgba(27,16,32,.96);color:#fff}
 html.app .hbtn{display:none}
 .pin{position:fixed;inset:0;z-index:90;background:rgba(10,6,12,.6);display:none;align-items:center;justify-content:center;padding:20px}
 .pin.on{display:flex}
@@ -340,6 +340,31 @@ html.app .hbtn{display:none}
 .inst .abtn{flex:none;background:var(--purple);color:#fff;min-height:40px;padding:0 14px}
 .inst .x{flex:none;background:none;border:0;font-size:20px;color:#999;cursor:pointer;padding:4px 6px}
 html.app .inst{display:none!important}
+.rgrid{display:grid;gap:16px;margin-top:28px}
+@media(min-width:900px){.rgrid{grid-template-columns:1fr 1fr}}
+.rcard{background:#fff;border-radius:18px;padding:18px 16px 8px;box-shadow:0 1px 0 var(--line)}
+.rcard h3{font-size:17px;margin:0 0 8px;padding-left:4px}
+.gobtn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 6px;background:none;border:0;border-top:1px solid var(--line);font:500 15px 'Noto Sans KR',sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.rcard h3+.gobtn{border-top:0}
+.gobtn span{flex:1}.gobtn i{font-style:normal;color:var(--gold);font-size:22px;line-height:1}
+.pk{flex:none;width:28px;height:28px;border-radius:8px;background:#2F6FDE;color:#fff;display:grid;place-items:center;font:800 14px/1 var(--en)}
+.pk.hs{background:var(--purple);color:var(--gold2)}
+.rnote{margin:14px 4px 0;font-size:13px;color:var(--muted)}
+.gsheet{position:fixed;inset:0;z-index:95;background:rgba(10,6,12,.55);display:none;align-items:flex-end;justify-content:center}
+.gsheet.on{display:flex}
+.gsheet .box{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));color:var(--ink)}
+.gsheet h3{font-size:19px}.gsheet .sub{margin:2px 0 14px;font-size:13.5px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#f1edf2;border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;border-radius:9px;min-height:40px;font:700 14px 'Noto Sans KR';color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--purple);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mapbtns{display:grid;gap:8px}
+.mapbtns a{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 16px;border-radius:14px;text-decoration:none;font:700 15.5px 'Noto Sans KR';color:#111}
+.mapbtns a b{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:900 13px/1 var(--en);color:#fff}
+.mk{background:#FFE812}.mk b{background:#3C1E1E}
+.mn{background:#E9F8EE}.mn b{background:#03C75A}
+.mt{background:#EEF2FF}.mt b{background:#3B5BFF}
+.gsheet .close{width:100%;margin-top:10px;min-height:46px;border:0;border-radius:12px;background:#f1edf2;font:700 14px 'Noto Sans KR';color:var(--muted);cursor:pointer}
+
 html.app .mbar{display:none!important}
 @media (display-mode: standalone){.mbar{display:none!important}}
 </style>
@@ -369,7 +394,7 @@ html.app .mbar{display:none!important}
 <a href="tel:0633220224"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>매장 전화</a>
 <a href="sms:01088585476"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>문자 보내기</a>
 <a href="https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%20%EB%AC%B4%EC%A3%BC%EA%B5%B0%20%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EB%A7%8C%EC%84%A0%EB%A1%9C%2052" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>네이버 길찾기</a>
-<a href="https://map.kakao.com/?q=%EC%A0%84%EB%B6%81%20%EB%AC%B4%EC%A3%BC%EA%B5%B0%20%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EB%A7%8C%EC%84%A0%EB%A1%9C%2052" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>카카오맵</a>
+<a href="#resort"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M8.5 11l1.5 2"/></svg>리조트 길안내</a>
 <a href="#calc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>실시간 견적</a>
 <a href="#price"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>이용요금</a>
 <a href="https://www.mujuresort.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M8.5 11l1.5 2"/></svg>스키장 현황</a>
@@ -528,6 +553,7 @@ html.app .mbar{display:none!important}
 <div class="mos rv"><a href="img/in2.webp" class="g0"><img src="img/in2.webp" alt="대박스키 매장 사진 1" loading=lazy decoding="async" width="1300" height="866"></a><a href="img/ext1.webp" class="g1"><img src="img/ext1.webp" alt="대박스키 매장 사진 2" loading=lazy decoding="async" width="1300" height="866"></a><a href="img/in5.webp" class="g2"><img src="img/in5.webp" alt="대박스키 매장 사진 3" loading=lazy decoding="async" width="1300" height="866"></a><a href="img/in3.webp" class="g3"><img src="img/in3.webp" alt="대박스키 매장 사진 4" loading=lazy decoding="async" width="1300" height="866"></a><a href="img/in8.webp" class="g4"><img src="img/in8.webp" alt="대박스키 매장 사진 5" loading=lazy decoding="async" width="1300" height="866"></a><a href="img/ext3.webp" class="g5"><img src="img/ext3.webp" alt="대박스키 매장 사진 6" loading=lazy decoding="async" width="1300" height="866"></a><a href="img/in7.webp" class="g6"><img src="img/in7.webp" alt="대박스키 매장 사진 7" loading=lazy decoding="async" width="1300" height="866"></a><a href="img/in4.webp" class="g7"><img src="img/in4.webp" alt="대박스키 매장 사진 8" loading=lazy decoding="async" width="1300" height="866"></a></div>
 </div></section>
 
+<section class="band ivory" id="resort"><div class="wrap"><div class="rv in"><p class="en">Resort Guide</p><h2>무주리조트 길안내</h2><p class="lead">가고 싶은 하우스나 주차장을 누르면 지도 앱으로 바로 길안내가 시작돼요. 기본 출발지는 대박스키샵이에요.</p></div><div class="rgrid"><div class="rcard"><h3>설천베이스</h3><button type="button" class="gobtn" data-n="설천하우스 1 (곤도라)" data-la="35.889215" data-lo="127.745705"><b class="pk hs">H</b><span>설천하우스 1 (곤도라)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천하우스 2" data-la="35.889156" data-lo="127.744929"><b class="pk hs">H</b><span>설천하우스 2</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 1번 주차장 · 곤도라 앞" data-la="35.889684" data-lo="127.745576"><b class="pk">P</b><span>설천 1번 주차장 · 곤도라 앞</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 2번 주차장" data-la="35.889771" data-lo="127.744602"><b class="pk">P</b><span>설천 2번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 3번 주차장" data-la="35.890459" data-lo="127.744232"><b class="pk">P</b><span>설천 3번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 4번 주차장" data-la="35.891152" data-lo="127.742888"><b class="pk">P</b><span>설천 4번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 5번 · 호수 주차장" data-la="35.891243" data-lo="127.743819"><b class="pk">P</b><span>설천 5번 · 호수 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="설천 6번 주차장" data-la="35.891791" data-lo="127.744433"><b class="pk">P</b><span>설천 6번 주차장</span><i aria-hidden="true">›</i></button></div><div class="rcard"><h3>웰컴센터 · 큰 주차장</h3><button type="button" class="gobtn" data-n="웰컴센터" data-la="35.893135" data-lo="127.743451"><b class="pk hs">H</b><span>웰컴센터</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="제1주차장 (웰컴센터 아래)" data-la="35.893969" data-lo="127.74493"><b class="pk">P</b><span>제1주차장 (웰컴센터 아래)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="제1주차장 (안쪽)" data-la="35.895733" data-lo="127.745345"><b class="pk">P</b><span>제1주차장 (안쪽)</span><i aria-hidden="true">›</i></button></div><div class="rcard"><h3>가운데 · 점핑파크 · 티롤</h3><button type="button" class="gobtn" data-n="웰브룬 1번 주차장" data-la="35.891182" data-lo="127.739787"><b class="pk">P</b><span>웰브룬 1번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="웰브룬 2번 주차장" data-la="35.891675" data-lo="127.73988"><b class="pk">P</b><span>웰브룬 2번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="웰브룬 4번 주차장" data-la="35.891723" data-lo="127.74082"><b class="pk">P</b><span>웰브룬 4번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="웰브룬 5번 주차장" data-la="35.891612" data-lo="127.742825"><b class="pk">P</b><span>웰브룬 5번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="점핑파크 주차장 (아래)" data-la="35.887434" data-lo="127.741843"><b class="pk">P</b><span>점핑파크 주차장 (아래)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="점핑파크 주차장 (위)" data-la="35.886751" data-lo="127.743267"><b class="pk">P</b><span>점핑파크 주차장 (위)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="어린이나라 · 눈썰매장" data-la="35.889852" data-lo="127.740802"><b class="pk hs">H</b><span>어린이나라 · 눈썰매장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="호텔티롤" data-la="35.890792" data-lo="127.73841"><b class="pk hs">H</b><span>호텔티롤</span><i aria-hidden="true">›</i></button></div><div class="rcard"><h3>만선베이스</h3><button type="button" class="gobtn" data-n="만선하우스 (매표소)" data-la="35.890944" data-lo="127.736852"><b class="pk hs">H</b><span>만선하우스 (매표소)</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="만선 1번 주차장" data-la="35.890509" data-lo="127.734265"><b class="pk">P</b><span>만선 1번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="만선 2번 주차장" data-la="35.891038" data-lo="127.735378"><b class="pk">P</b><span>만선 2번 주차장</span><i aria-hidden="true">›</i></button><button type="button" class="gobtn" data-n="만선 3번 주차장" data-la="35.891694" data-lo="127.734994"><b class="pk">P</b><span>만선 3번 주차장</span><i aria-hidden="true">›</i></button></div></div><p class="rnote">주차장 위치는 카카오맵 등록 위치 기준이에요. 시즌·행사에 따라 주차장 운영이 바뀔 수 있어요. 지금(시즌 초)은 설천 쪽만 운영 중이에요.</p></div></section>
 <section class="band ivory" id="location"><div class="wrap loc">
 <div class="rv"><p class="en">Location</p><h2>찾아오시는 길</h2><p class="addr">전북특별자치도 무주군 설천면 만선로 52 (심곡리 571)</p><p class="lead" style="margin-top:0">무주스키장 올라가는 상행길 끝, 넉넉한 주차장</p>
 <div class="tl"><a href="tel:0633220224">063-322-0224</a><a href="tel:01088585476">010-8858-5476</a></div>
@@ -582,9 +608,13 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape'){if(lb.classList.co
 </script>
 
 <nav class="tabbar apponly" aria-label="앱 메뉴">
-<a href="#apphome"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</a><a href="#calc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>견적</a><a href="#price"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>요금</a><a class="call" href="tel:0633220224"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a><a href="https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%20%EB%AC%B4%EC%A3%BC%EA%B5%B0%20%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EB%A7%8C%EC%84%A0%EB%A1%9C%2052" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>길찾기</a>
+<a href="#apphome"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</a><a href="#calc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>견적</a><a href="#price"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>요금</a><a class="call" href="tel:0633220224"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화</a><a href="#resort"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>길안내</a>
 </nav>
 <div class="inst webonly" id="inst" role="dialog" aria-label="앱 설치 안내"><img src="icons/icon-192.png" alt=""><div class="t"><b>대박스키 앱 설치 <small style="font-weight:500;color:#999">(테스트)</small></b><span id="instmsg">홈 화면에 추가하면 앱 전용 쿠폰을 받을 수 있어요</span></div><button class="abtn" type="button" id="instbtn">설치</button><button class="x" type="button" id="instx" aria-label="닫기">×</button></div>
+<div class="gsheet" id="gsheet" role="dialog" aria-modal="true" aria-labelledby="gname"><div class="box"><h3 id="gname">목적지</h3><p class="sub">어떤 지도 앱으로 안내할까요?</p>
+<div class="seg" role="group" aria-label="출발지"><button type="button" id="fromShop" class="on">대박스키샵에서 출발</button><button type="button" id="fromMe">내 위치에서 출발</button></div>
+<div class="mapbtns"><a class="mk" id="gk" href="#" target="_blank" rel="noopener"><b>K</b>카카오맵</a><a class="mn" id="gn" href="#"><b>N</b>네이버지도</a><a class="mt" id="gt" href="#"><b>T</b>티맵</a></div>
+<button type="button" class="close" id="gclose">닫기</button></div></div>
 <div class="pin" id="pin" role="dialog" aria-modal="true" aria-labelledby="pint"><div class="box"><h3 id="pint">직원 확인</h3><p id="pind">직원이 4자리 확인 번호를 입력해 주세요</p><input id="pinin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="확인 번호"><div class="err" id="pinerr"></div><div class="row"><button class="abtn ghost" type="button" id="pinno">취소</button><button class="abtn" type="button" id="pinok">확인</button></div></div></div>
 <script>
 (function(){try{
@@ -609,6 +639,23 @@ $('pinin').addEventListener('keydown',function(e){if(e.key==='Enter')$('pinok').
 $('cuse').onclick=function(){ask('쿠폰 사용 처리',function(){ls.set('dbk_coupon',today());cstate()})};
 $('sadd').onclick=function(){ask('도장 찍기',function(){ls.set('dbk_stamps',String(stamps()+1));ls.set('dbk_stamp_day',today());sdraw()})};
 $('sreset').onclick=function(){ls.set('dbk_stamps','0');ls.set('dbk_stamp_day','');sdraw()};
+
+var SHOP={la:35.908521,lo:127.755258,n:'대박스키샵'},G=null,fromShop=ls.get('dbk_from')!=='me';
+function segDraw(){$('fromShop').classList.toggle('on',fromShop);$('fromMe').classList.toggle('on',!fromShop)}
+function enc(x){return encodeURIComponent(x)}
+function links(){var d=G,k,nv,tm;
+ k=fromShop?'https://map.kakao.com/link/by/car/'+enc(SHOP.n)+','+SHOP.la+','+SHOP.lo+'/'+enc(d.n)+','+d.la+','+d.lo:'https://map.kakao.com/link/to/'+enc(d.n)+','+d.la+','+d.lo;
+ nv='nmap://route/car?'+(fromShop?'slat='+SHOP.la+'&slng='+SHOP.lo+'&sname='+enc(SHOP.n)+'&':'')+'dlat='+d.la+'&dlng='+d.lo+'&dname='+enc(d.n)+'&appname=com.daebakski.app';
+ tm='tmap://route?'+(fromShop?'startx='+SHOP.lo+'&starty='+SHOP.la+'&startname='+enc(SHOP.n)+'&':'')+'goalx='+d.lo+'&goaly='+d.la+'&goalname='+enc(d.n);
+ $('gk').href=k;$('gn').href=nv;$('gt').href=tm;$('gn').dataset.fb=k;$('gt').dataset.fb=k}
+function openSheet(b){G={n:b.dataset.n,la:b.dataset.la,lo:b.dataset.lo};$('gname').textContent=G.n;segDraw();links();$('gsheet').classList.add('on')}
+Array.prototype.forEach.call(d.querySelectorAll('.gobtn'),function(b){b.addEventListener('click',function(){openSheet(b)})});
+$('fromShop').onclick=function(){fromShop=true;ls.set('dbk_from','shop');segDraw();links()};
+$('fromMe').onclick=function(){fromShop=false;ls.set('dbk_from','me');segDraw();links()};
+$('gclose').onclick=function(){$('gsheet').classList.remove('on')};
+$('gsheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+function appTry(e){var a=this,fb=a.dataset.fb,t=Date.now();setTimeout(function(){if(!d.hidden&&Date.now()-t<2500)location.href=fb},1600)}
+$('gn').addEventListener('click',appTry);$('gt').addEventListener('click',appTry);
 var isApp=h.classList.contains('app'),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),dp=null;
 var inapp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua),kakao=/KAKAOTALK/i.test(ua);
 var crios=/CriOS/.test(ua),fxios=/FxiOS/.test(ua),edgios=/EdgiOS/.test(ua),samsung=/SamsungBrowser/.test(ua);
